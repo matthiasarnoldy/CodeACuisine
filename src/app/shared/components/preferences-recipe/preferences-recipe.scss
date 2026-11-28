@@ -15,13 +15,100 @@
     @include m.flexC($gap: 56px);
 
     .preferences__content {
+        width: 100%;
+        max-width: 721px;
+        font-family: Quicksand;
         font-size: 20px;
         font-weight: 500;
-        color: #1E5515;
-        @include m.flexC($gap: 32px);
+        line-height: 20px;
+        color: #10310B;
+        @include m.flexC($align: stretch, $gap: 32px);
     }
 }
 
-.preferences__portions {
-    @include m.flexR($justify: space-between, $gap: 120px);
+.preferences__portionsChefs {
+    @include m.flexR($align: flex-start, $gap: 120px);
+}
+
+.preferences__counter {
+    @include m.flexC($align: flex-start, $gap: 16px);
+}
+
+.counter__amount {
+    @include m.flexR($gap: 8px);
+}
+
+.counter__number {
+    min-width: 22px;
+    padding: 0 5px 1px;
+    text-align: center;
+    background-color: rgba(v.$primaryGreen, 0.2);
+}
+
+.button__minus--green,
+.button__plus--green {
+    @include m.flexR;
+    padding: 2px;
+
+    &:disabled {
+        opacity: 0.4;
+        cursor: default;
+        background-color: transparent;
+    }
+}
+
+.preferences__form {
+    padding: 32px 24px;
+    border-radius: 20px;
+    background-color: rgba(v.$primaryGreen, 0.2);
+    @include m.flexC($align: flex-start, $gap: 40px);
+}
+
+.preferences__group {
+    @include m.flexC($align: flex-start, $gap: 24px);
+}
+
+.preferences__headline {
+    @include m.flexR($gap: 2px);
+}
+
+.preferences__tags {
+    @include m.flexR($justify: flex-start, $align: flex-start, $wrap: wrap, $gap: 20px);
+}
+
+.preferences__tag--time {
+    @include m.flexC($gap: 12px);
+}
+
+.tag {
+    height: 28px;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 30px;
+    font-family: Quicksand;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 20px;
+    white-space: nowrap;
+    color: #1E5515;
+    background-color: #FAF0E6;
+    cursor: pointer;
+    transition: background-color 100ms ease-out, color 100ms ease-out;
+    @include m.flexR;
+
+    &:hover {
+        background-color: v.$secondaryCream;
+    }
+
+    &--active,
+    &--active:hover {
+        color: #FAF0E6;
+        background-color: v.$primaryGreen;
+    }
+}
+
+.tag__duration {
+    font-size: 14px;
+    line-height: 10px;
+    color: #1E5515;
 }

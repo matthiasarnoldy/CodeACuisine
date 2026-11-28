@@ -50,17 +50,16 @@ body.home {
 body.generate-recipe,
 body.preferences-recipe {
     position: relative;
-    height: 100vh;
-    padding: 0 68px;
-    overflow: hidden;
+    min-height: 100vh;
+    padding: 0 68px 64px;
     background-color: v.$white;
 
     @include m.breakpoint(768px) {
-        padding: 0 32px;
+        padding-inline: 32px;
     }
 
     @include m.breakpoint(600px) {
-        padding: 0 16px;
+        padding-inline: 16px;
     }
 
     .header__logo--dark {

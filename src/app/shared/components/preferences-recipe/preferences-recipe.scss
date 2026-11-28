@@ -107,8 +107,7 @@
 
     &--active,
     &--active:hover {
-        color: #FAF0E6;
-        background-color: v.$primaryGreen;
+        background-color: rgba(v.$primaryGreen, 0.3);
     }
 }
 

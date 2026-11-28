@@ -4,50 +4,75 @@
     <div class="generate__recipe--content">
         <h6>Got random stuff in your kitchen? Pop it in—we’ve got the perfect recipe waiting.</h6>
         <section class="ingredient__cards">
-            <form class="ingredient__card ingredient__card--add">
+            <form class="ingredient__card ingredient__card--add" (submit)="add($event)">
                 <fieldset>
                     <label for="ingredient">Ingredient</label>
-                    <input class="input__ingredient input__ingredient--search" type="text" id="ingredient" name="ingredient" maxlength="38">
+                    <div class="ingredient__search">
+                        <span class="ingredient__hint" aria-hidden="true"><span class="ingredient__hint--typed">{{ name() }}</span>{{ completionHint() }}</span>
+                        <input class="input__ingredient input__ingredient--search" type="text" id="ingredient" name="ingredient"
+                            maxlength="38" autocomplete="off" [value]="name()"
+                            (input)="onNameInput($any($event.target).value)"
+                            (keydown.tab)="acceptCompletion($event)"
+                            (keydown.arrowright)="acceptCompletion($event)"
+                            (focus)="nameFocused.set(true)" (blur)="nameFocused.set(false)">
+                    </div>
+                    @if (nameFocused() && suggestions().length) {
+                        <ul class="ingredient__suggestions" role="listbox">
+                            @for (suggestion of suggestions(); track suggestion) {
+                                <li role="option" (mousedown)="$event.preventDefault(); selectSuggestion(suggestion)">{{ suggestion }}</li>
+                            }
+                        </ul>
+                    }
                 </fieldset>
                 <fieldset>
                     <label for="serving">Serving size</label>
                     <div class="ingredient__card--serving">
-                        <input class="input__ingredient input__ingredient--size" type="text" id="serving" name="serving" placeholder="100" maxlength="4">
-                        <select class="input__ingredient input__ingredient--dropdown" id="unit" name="unit">
-                            <option value="gram" selected>gram</option>
-                            <option value="ml">ml</option>
-                            <option value="pieces">piece(s)</option>
-                            </select>
-                        <button class="button button__add--green button__add--bgCream"></button>
+                        <input class="input__ingredient input__ingredient--size" type="text" inputmode="numeric" id="serving"
+                            name="serving" placeholder="100" maxlength="4" [value]="amount()"
+                            (input)="onAmountInput($any($event.target), 'add')">
+                        <app-unit-dropdown [(value)]="unit"></app-unit-dropdown>
+                        <button type="submit" class="button button__add--green button__add--bgCream"
+                            aria-label="Add ingredient" [disabled]="!canAdd()"></button>
                     </div>
                 </fieldset>
             </form>
             <div class="ingredient__card">
                 <p>List of your Ingredients</p>
                 <ul class="ingredient__list">
-                    <li>
-                        <div class="ingredient__row">
-                            <span class="ingredient__amount">100g</span>
-                            <span>Pasta</span>
-                            <span class="ingredient__actions">
-                                <button class="button button__edit--green button__edit--bgGreen"></button>
-                                <button class="button button__delete--green button__delete--bgGreen"></button>
-                            </span>
-                        </div>
-                    </li>
-                    <li>
-                        <div class="ingredient__row">
-                            <span class="ingredient__amount">150g</span>
-                            <span>Cherry tomatoes</span>
-                            <span class="ingredient__actions">
-                                <button class="button button__edit--green button__edit--bgGreen"></button>
-                                <button class="button button__delete--green button__delete--bgGreen"></button>
-                            </span>
-                        </div>
-                    </li>
+                    @for (ingredient of ingredients(); track $index) {
+                        <li [class.ingredient--editing]="editIndex() === $index">
+                            <div class="ingredient__row">
+                                @if (editIndex() === $index) {
+                                    <span class="ingredient__edit">
+                                        <input class="input__ingredient input__ingredient--size" type="text" inputmode="numeric"
+                                            maxlength="4" aria-label="Amount" [value]="editAmount()"
+                                            (input)="onAmountInput($any($event.target), 'edit')"
+                                            (keydown.enter)="saveEdit()" (keydown.escape)="cancelEdit()">
+                                        <app-unit-dropdown variant="overlay" [(value)]="editUnit"></app-unit-dropdown>
+                                    </span>
+                                } @else {
+                                    <span class="ingredient__amount">{{ formatAmount(ingredient) }}</span>
+                                }
+                                <span class="ingredient__name">{{ ingredient.name }}</span>
+                                <span class="ingredient__actions">
+                                    @if (editIndex() === $index) {
+                                        <button type="button" class="button button__check--green button__check--bgGreen"
+                                            aria-label="Save ingredient" [disabled]="!canSaveEdit()" (click)="saveEdit()"></button>
+                                    } @else {
+                                        <button type="button" class="button button__edit--green button__edit--bgGreen"
+                                            aria-label="Edit ingredient" (click)="startEdit($index)"></button>
+                                    }
+                                    <button type="button" class="button button__delete--green button__delete--bgGreen"
+                                        aria-label="Delete ingredient" (click)="remove($index)"></button>
+                                </span>
+                            </div>
+                        </li>
+                    }
                 </ul>
             </div>
         </section>
-        <button class="button button--primary button--primaryGreen button__next" routerLink="/preferences-recipe">Next Step</button>
+        @if (ingredients().length) {
+            <button class="button button--primary button--primaryGreen button__next" routerLink="/preferences-recipe">Next step</button>
+        }
     </div>
 </section>

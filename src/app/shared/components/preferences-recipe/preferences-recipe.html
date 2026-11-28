@@ -13,7 +13,7 @@
                         aria-label="Less portions" [disabled]="portions() <= minPortions"
                         (click)="changePortions(-1)"></button>
                     <span class="counter__number">{{ portions() }}</span>
-                    <span class="counter__text">{{ portions() === 1 ? 'Portion' : 'Portions' }}</span>
+                    <span class="counter__text">Portion<span class="counter__plural" [class.counter__plural--hidden]="portions() === 1">s</span></span>
                     <button type="button" class="button button__plus--green button__plus--bgGreen"
                         aria-label="More portions" [disabled]="portions() >= maxPortions"
                         (click)="changePortions(1)"></button>
@@ -26,7 +26,7 @@
                         aria-label="Less cooks" [disabled]="cooks() <= minCooks"
                         (click)="changeCooks(-1)"></button>
                     <span class="counter__number">{{ cooks() }}</span>
-                    <span class="counter__text">{{ cooks() === 1 ? 'Person' : 'Persons' }}</span>
+                    <span class="counter__text">Person<span class="counter__plural" [class.counter__plural--hidden]="cooks() === 1">s</span></span>
                     <button type="button" class="button button__plus--green button__plus--bgGreen"
                         aria-label="More cooks" [disabled]="cooks() >= maxCooks"
                         (click)="changeCooks(1)"></button>

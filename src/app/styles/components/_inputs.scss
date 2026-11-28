@@ -3,6 +3,7 @@
 @use "../abstract/icons" as i;
 
 .input__ingredient {
+    height: 36px;
     padding: 8px 12px;
     background-color: v.$primaryCream;
     border: none;
@@ -11,8 +12,14 @@
     font-size: 16px;
     font-weight: 500;
 
+    color: #10310B;
+
     &:focus {
         outline: none;
+    }
+
+    &::placeholder {
+        color: rgba(16, 49, 11, 0.3);
     }
 
     &--search {
@@ -20,7 +27,8 @@
     }
 
     &--size {
-        width: 60px;
+        width: 62px;
+        font-size: 18px;
         text-align: center;
     }
 }

@@ -39,10 +39,15 @@
 }
 
 .counter__number {
-    min-width: 22px;
+    width: calc(2ch + 10px);
     padding: 0 5px 1px;
     text-align: center;
+    font-variant-numeric: tabular-nums;
     background-color: rgba(v.$primaryGreen, 0.2);
+}
+
+.counter__plural--hidden {
+    visibility: hidden;
 }
 
 .button__minus--green,

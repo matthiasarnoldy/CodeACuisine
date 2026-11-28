@@ -17,18 +17,18 @@ export class PreferencesRecipe {
   readonly minPortions = 1;
   readonly maxPortions = 12;
   readonly minCooks = 1;
-  readonly maxCooks = 4;
+  readonly maxCooks = 12;
 
   readonly cookingTimes: CookingTimeOption[] = [
-    { label: 'Quick', duration: 'ab to 20min' },
+    { label: 'Quick', duration: 'up to 20min' },
     { label: 'Medium', duration: '25-40min' },
     { label: 'Complex', duration: 'over 45min' },
   ];
   readonly cuisines = ['German', 'Italian', 'Indian', 'Japanese', 'Gourmet', 'Fusion'];
   readonly diets = ['Vegetarian', 'Vegan', 'Keto', 'No preferences'];
 
-  portions = signal(2);
-  cooks = signal(1);
+  portions = signal(4);
+  cooks = signal(2);
   cookingTime = signal<string | null>(null);
   cuisine = signal<string | null>(null);
   diet = signal<string | null>(null);

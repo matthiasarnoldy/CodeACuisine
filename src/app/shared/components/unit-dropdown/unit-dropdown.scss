@@ -1,0 +1,81 @@
+@use "../../../styles/abstract/mixins" as m;
+@use "../../../styles/abstract/variables" as v;
+@use "../../../styles/abstract/icons" as i;
+
+:host {
+    position: relative;
+    display: inline-block;
+    width: 72px;
+    font-family: Quicksand;
+    font-weight: 500;
+    color: #10310B;
+}
+
+.unit__toggle {
+    width: 100%;
+    height: 36px;
+    padding: 0 8px;
+    border: none;
+    border-radius: 48px;
+    background-color: v.$primaryCream;
+    font: inherit;
+    font-size: 16px;
+    line-height: 20px;
+    color: inherit;
+    cursor: pointer;
+    @include m.flexR($justify: space-between, $gap: 4px);
+
+    &::after {
+        content: '';
+        width: 10px;
+        height: 5px;
+        background-image: url('#{i.icon("arrow-dropdown", "%2310310B")}');
+        background-repeat: no-repeat;
+        background-size: contain;
+        transition: transform 100ms ease-out;
+    }
+
+    &--open::after {
+        transform: rotate(180deg);
+    }
+}
+
+.unit__options {
+    width: 100%;
+    margin-top: 0;
+    list-style: none;
+    @include m.flexC($align: stretch);
+
+    button {
+        width: 100%;
+        padding: 4px 8px;
+        border: none;
+        border-radius: 8px;
+        background: transparent;
+        font: inherit;
+        font-size: 14px;
+        line-height: 10px;
+        color: inherit;
+        text-align: left;
+        cursor: pointer;
+
+        &:hover {
+            background-color: rgba(v.$primaryCream, 0.5);
+        }
+    }
+}
+
+:host(.unit--overlay) .unit__options {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 10;
+    padding: 4px 0;
+    border-radius: 12px;
+    background-color: rgba(v.$primaryCream, 0.5);
+    gap: 4px;
+
+    button:hover {
+        background-color: rgba(v.$primaryGreen, 0.3);
+    }
+}

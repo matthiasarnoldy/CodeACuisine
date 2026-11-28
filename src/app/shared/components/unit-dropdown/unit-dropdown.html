@@ -1,0 +1,13 @@
+<button type="button" class="unit__toggle" [class.unit__toggle--open]="open()"
+    aria-haspopup="listbox" [attr.aria-expanded]="open()" (click)="toggle()">
+    <span class="unit__label">{{ value() }}</span>
+</button>
+@if (open()) {
+    <ul class="unit__options" role="listbox">
+        @for (unit of units; track unit) {
+            <li role="option" [attr.aria-selected]="value() === unit">
+                <button type="button" (click)="select(unit)">{{ unit }}</button>
+            </li>
+        }
+    </ul>
+}

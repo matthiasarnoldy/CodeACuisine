@@ -27,7 +27,8 @@ body {
     display: none;
 }
 
-body.home {
+body.home,
+body.generating-recipe {
     position: relative;
     height: 100vh;
     padding: 0 68px;

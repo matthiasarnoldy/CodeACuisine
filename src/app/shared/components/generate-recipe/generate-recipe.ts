@@ -1,14 +1,9 @@
 import { Component, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Header } from "../header/header";
-import { Unit, UnitDropdown } from '../unit-dropdown/unit-dropdown';
+import { UnitDropdown } from '../unit-dropdown/unit-dropdown';
 import { INGREDIENT_SUGGESTIONS } from '../../data/ingredient-suggestions';
-
-interface Ingredient {
-  name: string;
-  amount: number;
-  unit: Unit;
-}
+import { Ingredient, Unit } from '../../interfaces/ingredient.interface';
 
 @Component({
   selector: 'app-generate-recipe',

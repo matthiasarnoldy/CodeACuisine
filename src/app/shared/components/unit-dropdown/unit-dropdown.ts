@@ -1,6 +1,5 @@
 import { Component, ElementRef, HostListener, inject, input, model, signal } from '@angular/core';
-
-export type Unit = 'gram' | 'ml' | 'piece';
+import { Unit } from '../../interfaces/ingredient.interface';
 
 @Component({
   selector: 'app-unit-dropdown',
